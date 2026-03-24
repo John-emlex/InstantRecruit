@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Instant Recruit | Personalised Job Search in Nigeria & Worldwide</title>
+<title>Job Search | Personalised Job Search in Nigeria & Worldwide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -70,6 +70,7 @@
     color: var(--green);
     letter-spacing: -0.5px;
     flex-shrink: 0;
+    cursor: pointer;
   }
   .logo span { color: var(--gold); }
 
@@ -316,14 +317,6 @@
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .job-card:nth-child(1) { animation-delay: 0.05s; }
-  .job-card:nth-child(2) { animation-delay: 0.1s; }
-  .job-card:nth-child(3) { animation-delay: 0.15s; }
-  .job-card:nth-child(4) { animation-delay: 0.2s; }
-  .job-card:nth-child(5) { animation-delay: 0.25s; }
-  .job-card:nth-child(6) { animation-delay: 0.3s; }
-  .job-card:nth-child(7) { animation-delay: 0.35s; }
-  .job-card:nth-child(8) { animation-delay: 0.4s; }
 
   .company-logo {
     width: 56px;
@@ -382,6 +375,18 @@
   }
   .btn-apply:hover { background: var(--green-light); }
   .job-deadline { font-size: 11px; color: var(--muted); margin-top: 8px; }
+
+  /* ── NO RESULTS ── */
+  .no-results {
+    text-align: center;
+    padding: 48px 24px;
+    background: white;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+  }
+  .no-results span { font-size: 40px; display: block; margin-bottom: 12px; }
+  .no-results p { font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+  .no-results small { color: var(--muted); font-size: 13px; }
 
   /* ── TRENDING CARD ── */
   .trending-card {
@@ -665,10 +670,10 @@
 <!-- HEADER -->
 <header>
   <div class="header-inner">
-    <div class="logo">Instant<span>Recruit</span></div>
+    <div class="logo" onclick="window.location.href='index.html'">Job<span>Search</span></div>
     <div class="search-bar">
-      <input type="text" placeholder="Search job titles, companies, keywords…">
-      <button>Search</button>
+      <input type="text" id="search-input" placeholder="Search job titles, companies, keywords…" autocomplete="off">
+      <button id="search-btn">Search</button>
     </div>
     <div class="header-actions">
       <button class="btn-subscribe">🔔 Job Alerts</button>
@@ -679,15 +684,15 @@
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <div class="nav-item"><a href="#" class="active">ALL</a></div>
+    <div class="nav-item"><a href="index.html" class="active">ALL</a></div>
     <div class="nav-item has-dropdown">
       <a href="#">POPULAR ▾</a>
       <div class="dropdown">
-        <a href="#">Admin Officer – MSH</a>
-        <a href="#">CWAY Foods & Beverages (2)</a>
-        <a href="#">Oilserv Limited (2)</a>
-        <a href="#">Kuda Bank – Sales Officer</a>
-        <a href="#">NestOil Plc Recruitment</a>
+        <a href="job.html?id=1">Admin Officer – MSH</a>
+        <a href="job.html?id=2">CWAY Foods &amp; Beverages (2)</a>
+        <a href="job.html?id=3">Oilserv Limited (2)</a>
+        <a href="job.html?id=4">Kuda Bank – Sales Officer</a>
+        <a href="job.html?id=5">NestOil Plc Searchment</a>
       </div>
     </div>
     <div class="nav-item"><a href="#">REMOTE</a></div>
@@ -713,7 +718,7 @@
 <!-- HERO -->
 <div class="hero">
   <div class="hero-content">
-    <h1>Find Your Next <em>Great Opportunity</em><br>in Nigeria & Beyond</h1>
+    <h1>Find Your Next <em>Great Opportunity</em><br>in Nigeria &amp; Beyond</h1>
     <p>Personalised job suggestions. Fresh vacancies updated daily. Your career starts here.</p>
     <div class="hero-stats">
       <div class="hero-stat"><span class="num">2,980+</span><span class="label">Active Jobs</span></div>
@@ -749,7 +754,7 @@
       <div class="trending-card">
         <div class="trending-num">01</div>
         <div>
-          <div class="trending-title">Nigerian Navy Recruitment 2025 – NNBTS Batch 38 <span class="badge-new">HOT</span></div>
+          <div class="trending-title">Nigerian Navy Searchment 2025 – NNBTS Batch 38 <span class="badge-new">HOT</span></div>
           <div class="trending-meta">Government · March 10, 2026 · 12,400 views</div>
         </div>
       </div>
@@ -763,218 +768,34 @@
       <div class="trending-card">
         <div class="trending-num">03</div>
         <div>
-          <div class="trending-title">2026 Lagos Neighborhood Safety Corps Recruitment (LNSC)</div>
+          <div class="trending-title">2026 Lagos Neighborhood Safety Corps Searchment (LNSC)</div>
           <div class="trending-meta">Government · March 17, 2026 · 6,500 views</div>
         </div>
       </div>
 
-      <!-- ONGOING JOBS -->
+      <!-- ONGOING JOBS — dynamically rendered -->
       <div class="section-header" style="margin-top:32px;">
         <div class="section-title"><span></span>Ongoing Jobs</div>
         <a href="#" class="see-all">View All →</a>
       </div>
 
-      <!-- Job Cards -->
-      <div class="job-card">
-        <div class="company-logo" style="background: linear-gradient(135deg,#1a6b3c,#22883f)">MSH</div>
-        <div class="job-info">
-          <div class="job-title">Admin Officer – Management Sciences For Health</div>
-          <div class="job-company">Management Sciences For Health (MSH) · Lagos, Nigeria</div>
-          <div class="job-tags">
-            <span class="tag tag-type">Full Time</span>
-            <span class="tag tag-loc">Lagos</span>
-            <span class="tag tag-date">Mar 18, 2026</span>
-          </div>
-        </div>
-        <div class="job-aside">
-          <button class="btn-apply" data-url="https://www.msh.org/careers">Apply Now</button>
-          <div class="job-deadline">Deadline: Apr 5, 2026</div>
-        </div>
-      </div>
-
-      <div class="job-card">
-        <div class="company-logo" style="background: linear-gradient(135deg,#0057b8,#0073e6)">CW</div>
-        <div class="job-info">
-          <div class="job-title">Latest Jobs at CWAY Foods and Beverages (2 Positions)</div>
-          <div class="job-company">CWAY Foods and Beverages Nigeria Ltd · Abuja, Nigeria</div>
-          <div class="job-tags">
-            <span class="tag tag-type">Full Time</span>
-            <span class="tag tag-loc">Abuja</span>
-            <span class="tag tag-hot">🔥 Popular</span>
-          </div>
-        </div>
-        <div class="job-aside">
-          <button class="btn-apply" data-url="https://cwaygroup.com/careers/">Apply Now</button>
-          <div class="job-deadline">Deadline: Apr 10, 2026</div>
-        </div>
-      </div>
-
-      <div class="job-card">
-        <div class="company-logo" style="background: linear-gradient(135deg,#c8922a,#e0a830)">OS</div>
-        <div class="job-info">
-          <div class="job-title">Latest Vacancies at Oilserv Limited (2 Positions)</div>
-          <div class="job-company">Oilserv Limited · Port Harcourt, Rivers State</div>
-          <div class="job-tags">
-            <span class="tag tag-type">Full Time</span>
-            <span class="tag tag-loc">Rivers State</span>
-            <span class="tag tag-date">Mar 18, 2026</span>
-          </div>
-        </div>
-        <div class="job-aside">
-          <button class="btn-apply" data-url="https://oilservgroup.com/careers/">Apply Now</button>
-          <div class="job-deadline">Deadline: Apr 8, 2026</div>
-        </div>
-      </div>
-
-      <div class="job-card">
-        <div class="company-logo" style="background: linear-gradient(135deg,#5e35b1,#7c4dff)">KB</div>
-        <div class="job-info">
-          <div class="job-title">Sales Officer Job at Kuda Bank (Hybrid) <span class="badge-new">NEW</span></div>
-          <div class="job-company">Kuda Bank · Lagos, Nigeria</div>
-          <div class="job-tags">
-            <span class="tag tag-type">Hybrid</span>
-            <span class="tag tag-loc">Lagos</span>
-            <span class="tag tag-hot">🏦 Bank</span>
-          </div>
-        </div>
-        <div class="job-aside">
-          <button class="btn-apply" data-url="https://kuda.com/careers">Apply Now</button>
-          <div class="job-deadline">Deadline: Apr 12, 2026</div>
-        </div>
-      </div>
-
-      <div class="job-card">
-        <div class="company-logo" style="background: linear-gradient(135deg,#b71c1c,#e53935)">NO</div>
-        <div class="job-info">
-          <div class="job-title">Job Recruitment at NestOil Plc</div>
-          <div class="job-company">NestOil Nigeria Plc · Lagos & Port Harcourt</div>
-          <div class="job-tags">
-            <span class="tag tag-type">Full Time</span>
-            <span class="tag tag-loc">Multiple</span>
-            <span class="tag tag-date">Mar 18, 2026</span>
-          </div>
-        </div>
-        <div class="job-aside">
-          <button class="btn-apply" data-url="https://nestoil.com/careers/">Apply Now</button>
-          <div class="job-deadline">Deadline: Apr 6, 2026</div>
-        </div>
-      </div>
-
-      <div class="job-card">
-        <div class="company-logo" style="background: linear-gradient(135deg,#006064,#00838f)">SC</div>
-        <div class="job-info">
-          <div class="job-title">Banker Job at Standard Chartered Bank</div>
-          <div class="job-company">Standard Chartered Bank · Lagos, Nigeria</div>
-          <div class="job-tags">
-            <span class="tag tag-type">Full Time</span>
-            <span class="tag tag-loc">Lagos</span>
-            <span class="tag tag-hot">🏦 Bank</span>
-          </div>
-        </div>
-        <div class="job-aside">
-          <button class="btn-apply" data-url="https://www.sc.com/ng/careers/">Apply Now</button>
-          <div class="job-deadline">Deadline: Apr 15, 2026</div>
-        </div>
-      </div>
-
-      <div class="job-card">
-        <div class="company-logo" style="background: linear-gradient(135deg,#1565c0,#1976d2)">AB</div>
-        <div class="job-info">
-          <div class="job-title">Job Recruitment at Access Bank (2 Positions)</div>
-          <div class="job-company">Access Bank Plc · Lagos, Nigeria</div>
-          <div class="job-tags">
-            <span class="tag tag-type">Full Time</span>
-            <span class="tag tag-loc">Lagos</span>
-            <span class="tag tag-hot">🏦 Bank</span>
-          </div>
-        </div>
-        <div class="job-aside">
-          <button class="btn-apply" data-url="https://www.accessbankplc.com/careers">Apply Now</button>
-          <div class="job-deadline">Deadline: Apr 3, 2026</div>
-        </div>
-      </div>
-
-      <div class="job-card">
-        <div class="company-logo" style="background: linear-gradient(135deg,#2e7d32,#43a047)">WB</div>
-        <div class="job-info">
-          <div class="job-title">2026 Wema Bank Management Recruitment <span class="badge-new">NEW</span></div>
-          <div class="job-company">Wema Bank Plc · Lagos, Nigeria</div>
-          <div class="job-tags">
-            <span class="tag tag-type">Full Time</span>
-            <span class="tag tag-loc">Lagos</span>
-            <span class="tag tag-hot">🏦 Bank</span>
-          </div>
-        </div>
-        <div class="job-aside">
-          <button class="btn-apply" data-url="https://www.wemabank.com/careers/">Apply Now</button>
-          <div class="job-deadline">Deadline: Apr 20, 2026</div>
-        </div>
-      </div>
+      <div id="ongoing-jobs"></div>
 
       <div class="load-more">
         <button class="btn-load">Load More Jobs</button>
       </div>
 
-      <!-- GRADUATE TRAINEE SECTION -->
+      <!-- GRADUATE TRAINEE SECTION — dynamically rendered -->
       <div class="section-header" style="margin-top:40px;">
         <div class="section-title"><span></span>Graduate Trainee</div>
         <a href="#" class="see-all">View All →</a>
       </div>
 
-      <div class="job-card">
-        <div class="company-logo" style="background: linear-gradient(135deg,#0a6251,#117a65)">DL</div>
-        <div class="job-info">
-          <div class="job-title">Deloitte Nigeria Early Career Programmes 2026 <span class="badge-new">HOT</span></div>
-          <div class="job-company">Deloitte Nigeria · Lagos, Nigeria</div>
-          <div class="job-tags">
-            <span class="tag tag-type">Graduate</span>
-            <span class="tag tag-loc">Lagos</span>
-            <span class="tag tag-date">Mar 21, 2026</span>
-          </div>
-        </div>
-        <div class="job-aside">
-          <button class="btn-apply" data-url="https://www2.deloitte.com/ng/en/careers.html">Apply Now</button>
-          <div class="job-deadline">Deadline: Apr 25, 2026</div>
-        </div>
-      </div>
-
-      <div class="job-card">
-        <div class="company-logo" style="background: linear-gradient(135deg,#ff6f00,#ffa000)">MT</div>
-        <div class="job-info">
-          <div class="job-title">MoMo TechSpark Graduate Programme 2026 at MTN Nigeria</div>
-          <div class="job-company">MTN Nigeria · Lagos, Nigeria</div>
-          <div class="job-tags">
-            <span class="tag tag-type">Graduate</span>
-            <span class="tag tag-loc">Lagos</span>
-            <span class="tag tag-hot">🔥 Popular</span>
-          </div>
-        </div>
-        <div class="job-aside">
-          <button class="btn-apply" data-url="https://www.mtnonline.com/careers/">Apply Now</button>
-          <div class="job-deadline">Deadline: Apr 18, 2026</div>
-        </div>
-      </div>
-
-      <div class="job-card">
-        <div class="company-logo" style="background: linear-gradient(135deg,#4a148c,#7b1fa2)">RMB</div>
-        <div class="job-info">
-          <div class="job-title">2026 Rand Merchant Bank Graduate Trainee Program</div>
-          <div class="job-company">Rand Merchant Bank · Lagos, Nigeria</div>
-          <div class="job-tags">
-            <span class="tag tag-type">Graduate</span>
-            <span class="tag tag-loc">Lagos</span>
-            <span class="tag tag-hot">🏦 Bank</span>
-          </div>
-        </div>
-        <div class="job-aside">
-          <button class="btn-apply" data-url="https://www.rmb.co.za/page/careers">Apply Now</button>
-          <div class="job-deadline">Deadline: Apr 14, 2026</div>
-        </div>
-      </div>
+      <div id="graduate-jobs"></div>
 
       <!-- BLOG / TIPS -->
       <div class="section-header" style="margin-top:40px;">
-        <div class="section-title"><span></span>Career Tips & Blog</div>
+        <div class="section-title"><span></span>Career Tips &amp; Blog</div>
         <a href="#" class="see-all">View All →</a>
       </div>
       <div class="blog-grid">
@@ -1006,7 +827,7 @@
           <div class="blog-img" style="background:#f3e5f5;">📊</div>
           <div class="blog-body">
             <div class="blog-cat">Templates</div>
-            <div class="blog-title">Free Accountant CV Template (Download & Edit)</div>
+            <div class="blog-title">Free Accountant CV Template (Download &amp; Edit)</div>
             <div class="blog-meta">Mar 5, 2026 · 2 min read</div>
           </div>
         </div>
@@ -1048,8 +869,8 @@
       <div class="alert-box">
         <h3>📬 Get Job Alerts</h3>
         <p>Never miss an opportunity. Get jobs delivered to your inbox daily.</p>
-        <input type="email" placeholder="Your email address">
-        <button>Subscribe Free</button>
+        <input type="email" id="alert-email-sidebar" placeholder="Your email address">
+        <button id="alert-btn-sidebar">Subscribe Free</button>
       </div>
 
       <!-- POPULAR CATEGORIES -->
@@ -1090,10 +911,6 @@
             <div style="font-size:13px; font-weight:600; color:var(--dark); margin-bottom:3px; line-height:1.4;">Top 11 Companies Hiring Remote Workers in Nigeria</div>
             <div style="font-size:11px; color:var(--muted);">Mar 8, 2026</div>
           </div>
-          <div style="border-top:1px solid var(--border); padding-top:12px;">
-            <div style="font-size:13px; font-weight:600; color:var(--dark); margin-bottom:3px; line-height:1.4;">Free Accountant CV Template (Download & Edit)</div>
-            <div style="font-size:11px; color:var(--muted);">Mar 5, 2026</div>
-          </div>
         </div>
       </div>
 
@@ -1117,9 +934,9 @@
 <footer>
   <div class="footer-grid">
     <div>
-      <div class="footer-logo">Instant<span>Recruit</span></div>
-      <div class="footer-desc">Instant Recruit is your best source to search ongoing job vacancies in Nigeria and across the world. We provide personalised job suggestions to you.</div>
-      <div style="margin-bottom:14px; font-size:13px; color:rgba(255,255,255,0.55);">📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="fb9894958f9a988fbb91949988899e9c929495d5989496">[email&#160;protected]</a></div>
+      <div class="footer-logo">Job<span>Search</span></div>
+      <div class="footer-desc">Job Search is your best source to search ongoing job vacancies in Nigeria and across the world. We provide personalised job suggestions to you.</div>
+      <div style="margin-bottom:14px; font-size:13px; color:rgba(255,255,255,0.55);">📧 hello@JobSearch.com.ng</div>
       <div class="social-links">
         <div class="social-btn">f</div>
         <div class="social-btn">📸</div>
@@ -1162,36 +979,27 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 Instant Recruit. All rights reserved.</span>
+    <span>© 2026 Job Search. All rights reserved.</span>
     <span>Helping Nigerians find opportunities since 2015.</span>
   </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-  // Category tab switching
-  document.querySelectorAll('.cat-tab').forEach(tab => {
-    tab.addEventListener('click', function() {
-      document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
-      this.classList.add('active');
-    });
+<script src="jobs.js"></script>
+<script src="main.js"></script>
+<script>
+  // Sidebar job alert (separate IDs from detail page)
+  document.getElementById('alert-btn-sidebar').addEventListener('click', function () {
+    const input = document.getElementById('alert-email-sidebar');
+    const email = input.value.trim();
+    if (!email) { alert('Please enter your email address.'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Please enter a valid email address.'); return; }
+    alert('You have successfully subscribed to job alerts!');
+    input.value = '';
   });
 
-  // Apply Now buttons → open recruiter career page in new tab
-  document.querySelectorAll('.btn-apply').forEach(btn => {
-    btn.addEventListener('click', function() {
-      const url = this.dataset.url;
-      if (url) {
-        window.open(url, '_blank', 'noopener,noreferrer');
-      }
-    });
-  });
-
-  // Load more button
-  document.querySelector('.btn-load').addEventListener('click', function() {
-    this.textContent = 'Loading…';
-    setTimeout(() => { this.textContent = 'No More Jobs Right Now'; this.disabled = true; }, 1200);
-  });
-
-  // Job alert subscribe
-  document.querySelector('.alert-box button').addEventListener('click', function() {
-    const input = 
+  // Wire up the header search bar IDs used by main.js
+  document.querySelector('.search-bar input').id = 'search-input';
+  document.querySelector('.search-bar button').id = 'search-btn';
+</script>
+</body>
+</html>
